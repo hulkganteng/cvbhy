@@ -92,14 +92,14 @@ const Hero = () => {
                     </motion.div>
 
                     {/* Main Title */}
-                    <motion.h1
-                        variants={itemVariants}
-                        className="text-3xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight"
-                    >
-                        <span className="text-white">Hello, I'm </span>
-                        <br />
-                        <span className="neon-text">Muhammad Lukman Al Khakim</span>
-                    </motion.h1>
+                    <motion.div variants={itemVariants} className="mb-6">
+                        <p className="text-sm md:text-base uppercase tracking-[0.3em] text-white/50 mb-3">
+                            Hello, I'm
+                        </p>
+                        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight">
+                            <span className="neon-text">Muhammad Lukman Al Khakim</span>
+                        </h1>
+                    </motion.div>
 
                     {/* Tagline */}
                     <motion.p

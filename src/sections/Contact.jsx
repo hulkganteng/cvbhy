@@ -22,8 +22,12 @@ const Contact = () => {
         const mailtoUrl = `mailto:bopupalukman@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
         window.location.href = mailtoUrl;
-        setFormData({ name: '', email: '', message: '' });
-        setIsSubmitting(false);
+
+        // Keep the loading-dots UI visible briefly while the mail client opens, then reset.
+        setTimeout(() => {
+            setFormData({ name: '', email: '', message: '' });
+            setIsSubmitting(false);
+        }, 600);
     };
 
     const handleChange = (e) => {
