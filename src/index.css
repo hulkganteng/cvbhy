@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Anti-Gravity Portfolio - Global Styles */
+/* Portfolio - Global Styles (Professional Dark Theme) */
 
 /* ============================================
    DESIGN TOKENS & CSS VARIABLES
@@ -12,8 +12,8 @@
   --space-gray: #161B22;
   --space-light: #21262D;
 
-  --neon-cyan: #00E5FF;
-  --neon-blue: #1B8FFF;
+  --neon-cyan: #22D3EE;
+  --neon-blue: #38BDF8;
   --neon-purple: #A855F7;
   --neon-pink: #EC4899;
 
@@ -22,19 +22,19 @@
   --white-dim: #6B7280;
 
   /* Gradients */
-  --gradient-neon: linear-gradient(135deg, #00E5FF 0%, #A855F7 50%, #EC4899 100%);
-  --gradient-glow: linear-gradient(135deg, rgba(0, 229, 255, 0.3) 0%, rgba(168, 85, 247, 0.3) 100%);
+  --gradient-neon: linear-gradient(135deg, #22D3EE 0%, #38BDF8 100%);
+  --gradient-glow: linear-gradient(135deg, rgba(34, 211, 238, 0.25) 0%, rgba(56, 189, 248, 0.15) 100%);
   --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
 
   /* Glassmorphism */
-  --glass-bg: rgba(13, 17, 23, 0.7);
-  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-bg: rgba(13, 17, 23, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.08);
   --glass-blur: 20px;
 
   /* Shadows */
-  --shadow-neon: 0 0 30px rgba(0, 229, 255, 0.3);
-  --shadow-float: 0 20px 40px rgba(0, 0, 0, 0.4);
-  --shadow-lift: 0 30px 60px rgba(0, 0, 0, 0.5);
+  --shadow-neon: 0 0 18px rgba(34, 211, 238, 0.18);
+  --shadow-float: 0 12px 28px rgba(0, 0, 0, 0.35);
+  --shadow-lift: 0 18px 40px rgba(0, 0, 0, 0.45);
 
   /* Typography */
   --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -86,7 +86,7 @@ body {
 
 /* Selection */
 ::selection {
-  background: rgba(0, 229, 255, 0.3);
+  background: rgba(34, 211, 238, 0.25);
   color: var(--white-clean);
 }
 
@@ -128,7 +128,7 @@ a {
 
 a:hover {
   color: var(--neon-blue);
-  text-shadow: 0 0 20px rgba(0, 229, 255, 0.5);
+  text-shadow: 0 0 12px rgba(34, 211, 238, 0.35);
 }
 
 /* ============================================
@@ -153,7 +153,7 @@ a:hover {
 }
 
 .glass-card:hover {
-  border-color: rgba(0, 229, 255, 0.3);
+  border-color: rgba(34, 211, 238, 0.35);
   box-shadow: var(--shadow-neon);
 }
 
@@ -188,9 +188,9 @@ a:hover {
 
 .neon-glow {
   box-shadow:
-    0 0 20px rgba(0, 229, 255, 0.2),
-    0 0 40px rgba(0, 229, 255, 0.1),
-    inset 0 0 20px rgba(0, 229, 255, 0.05);
+    0 0 14px rgba(34, 211, 238, 0.18),
+    0 0 28px rgba(34, 211, 238, 0.10),
+    inset 0 0 14px rgba(34, 211, 238, 0.04);
 }
 
 /* ============================================
@@ -238,11 +238,11 @@ a:hover {
 
   0%,
   100% {
-    box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
   }
 
   50% {
-    box-shadow: 0 0 40px rgba(0, 229, 255, 0.6);
+    box-shadow: 0 0 40px rgba(34, 211, 238, 0.6);
   }
 }
 
@@ -326,8 +326,8 @@ a:hover {
 }
 
 .btn-primary:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(0, 229, 255, 0.4);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(34, 211, 238, 0.28);
 }
 
 .btn-primary:hover::before {
@@ -350,7 +350,7 @@ a:hover {
 }
 
 .btn-secondary:hover {
-  transform: translateY(-8px);
+  transform: translateY(-4px);
   border-color: var(--neon-cyan);
   box-shadow: var(--shadow-neon);
 }
@@ -378,8 +378,8 @@ a:hover {
 .input-field:focus {
   border-color: var(--neon-cyan);
   box-shadow:
-    0 0 0 4px rgba(0, 229, 255, 0.1),
-    0 0 30px rgba(0, 229, 255, 0.2);
+    0 0 0 3px rgba(34, 211, 238, 0.15),
+    0 0 18px rgba(34, 211, 238, 0.12);
 }
 
 /* ============================================
@@ -409,15 +409,15 @@ a:hover {
 .holographic {
   position: relative;
   background: linear-gradient(45deg,
-      rgba(0, 229, 255, 0.3) 0%,
-      rgba(168, 85, 247, 0.3) 25%,
-      rgba(236, 72, 153, 0.3) 50%,
-      rgba(168, 85, 247, 0.3) 75%,
-      rgba(0, 229, 255, 0.3) 100%);
+      rgba(34, 211, 238, 0.25) 0%,
+      rgba(56, 189, 248, 0.18) 25%,
+      rgba(34, 211, 238, 0.10) 50%,
+      rgba(56, 189, 248, 0.18) 75%,
+      rgba(34, 211, 238, 0.25) 100%);
   background-size: 400% 400%;
   animation: shimmer 3s linear infinite;
   border-radius: 50%;
-  padding: 4px;
+  padding: 3px;
 }
 
 .holographic img {
@@ -487,7 +487,7 @@ section {
 }
 
 .skill-chip:hover {
-  transform: translateY(-8px);
+  transform: translateY(-4px);
   border-color: var(--neon-cyan);
   box-shadow: var(--shadow-neon);
 }
@@ -521,7 +521,7 @@ section {
 }
 
 .project-card:hover {
-  transform: translateY(-8px) scale(1.03);
+  transform: translateY(-4px) scale(1.01);
   box-shadow: var(--shadow-lift);
 }
 
@@ -561,8 +561,8 @@ section {
 
 .project-tag {
   padding: 0.25rem 0.75rem;
-  background: rgba(0, 229, 255, 0.1);
-  border: 1px solid rgba(0, 229, 255, 0.3);
+  background: rgba(34, 211, 238, 0.08);
+  border: 1px solid rgba(34, 211, 238, 0.25);
   border-radius: 20px;
   font-size: 0.75rem;
   color: var(--neon-cyan);
