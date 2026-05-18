@@ -47,7 +47,7 @@ const Education = () => {
     ];
 
     return (
-        <section id="education" className="relative py-32 overflow-hidden">
+        <section id="education" className="relative py-32 overflow-hidden" style={{ minHeight: 'auto' }}>
             {/* Background */}
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-cyan-500/5 to-transparent" />
 

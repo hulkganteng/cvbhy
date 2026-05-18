@@ -94,11 +94,11 @@ const Hero = () => {
                     {/* Main Title */}
                     <motion.h1
                         variants={itemVariants}
-                        className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 leading-tight"
+                        className="text-3xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight"
                     >
                         <span className="text-white">Hello, I'm </span>
                         <br />
-                        <span className="neon-text text-3xl md:text-5xl lg:text-6xl">Muhammad Lukman Al Khakim</span>
+                        <span className="neon-text">Muhammad Lukman Al Khakim</span>
                     </motion.h1>
 
                     {/* Tagline */}
@@ -133,6 +133,7 @@ const Hero = () => {
                             <HiArrowRight className="text-lg" />
                         </ScrollLink>
 
+                        {/* TODO: place your CV at public/cv.pdf so this download works. */}
                         <a href="/cv.pdf" download className="btn-secondary">
                             Download CV
                             <HiDownload className="text-lg" />

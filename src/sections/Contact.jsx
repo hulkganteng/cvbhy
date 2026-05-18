@@ -21,11 +21,9 @@ const Contact = () => {
         const body = `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`;
         const mailtoUrl = `mailto:bopupalukman@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-        setTimeout(() => {
-            window.location.href = mailtoUrl;
-            setFormData({ name: '', email: '', message: '' });
-            setIsSubmitting(false);
-        }, 600);
+        window.location.href = mailtoUrl;
+        setFormData({ name: '', email: '', message: '' });
+        setIsSubmitting(false);
     };
 
     const handleChange = (e) => {
@@ -150,6 +148,7 @@ const Contact = () => {
                                             href={social.href}
                                             target="_blank"
                                             rel="noopener noreferrer"
+                                            aria-label={social.label}
                                             className="w-12 h-12 rounded-xl glass flex items-center justify-center text-white/60 hover:text-cyan-400 transition-colors"
                                             whileHover={{ y: -8, scale: 1.1 }}
                                             whileTap={{ scale: 0.95 }}
@@ -227,6 +226,13 @@ const Contact = () => {
                                     </>
                                 )}
                             </motion.button>
+
+                            <p className="text-white/40 text-xs text-center">
+                                This opens your default mail app. If nothing happens, email me directly at{' '}
+                                <a href="mailto:bopupalukman@gmail.com" className="text-cyan-400 hover:text-cyan-300">
+                                    bopupalukman@gmail.com
+                                </a>.
+                            </p>
                         </motion.form>
                     </div>
                 </motion.div>

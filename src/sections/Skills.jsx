@@ -92,7 +92,7 @@ const Skills = () => {
                     className="grid grid-cols-1 md:grid-cols-3 gap-8"
                 >
                     {skillGroups.map((group) => (
-                        <div key={group.title}>
+                        <motion.div key={group.title} variants={containerVariants}>
                             <h3 className="text-lg font-semibold text-white text-center mb-4">
                                 {group.title}
                             </h3>
@@ -130,7 +130,7 @@ const Skills = () => {
                                     </motion.div>
                                 ))}
                             </div>
-                        </div>
+                        </motion.div>
                     ))}
                 </motion.div>
 

@@ -10,14 +10,14 @@ const FloatingParticles = ({ count = 30 }) => {
             size: Math.random() * 6 + 2,
             duration: Math.random() * 10 + 10,
             delay: Math.random() * 5,
-            color: ['cyan', 'purple', 'pink'][Math.floor(Math.random() * 3)],
+            color: ['cyan', 'sky', 'soft'][Math.floor(Math.random() * 3)],
         }));
     }, [count]);
 
     const colorMap = {
-        cyan: 'rgba(0, 229, 255, 0.4)',
-        purple: 'rgba(168, 85, 247, 0.4)',
-        pink: 'rgba(236, 72, 153, 0.4)',
+        cyan: 'rgba(34, 211, 238, 0.35)',
+        sky: 'rgba(56, 189, 248, 0.30)',
+        soft: 'rgba(34, 211, 238, 0.20)',
     };
 
     return (
