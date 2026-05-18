@@ -13,16 +13,19 @@ const Contact = () => {
         message: '',
     });
 
-    const handleSubmit = async (e) => {
+    const handleSubmit = (e) => {
         e.preventDefault();
         setIsSubmitting(true);
 
-        // Simulate form submission
-        await new Promise((resolve) => setTimeout(resolve, 2000));
+        const subject = `Portfolio contact from ${formData.name}`;
+        const body = `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`;
+        const mailtoUrl = `mailto:bopupalukman@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-        setIsSubmitting(false);
-        setFormData({ name: '', email: '', message: '' });
-        alert('Message sent successfully!');
+        setTimeout(() => {
+            window.location.href = mailtoUrl;
+            setFormData({ name: '', email: '', message: '' });
+            setIsSubmitting(false);
+        }, 600);
     };
 
     const handleChange = (e) => {
@@ -33,9 +36,9 @@ const Contact = () => {
     };
 
     const contactInfo = [
-        { icon: HiMail, label: 'Email', value: 'bopupalukman@gmail.com' },
+        { icon: HiMail, label: 'Email', value: 'bopupalukman@gmail.com', href: 'mailto:bopupalukman@gmail.com' },
         { icon: HiLocationMarker, label: 'Location', value: 'Gresik Regency' },
-        { icon: HiPhone, label: 'Phone', value: '085784166540' },
+        { icon: HiPhone, label: 'Phone', value: '085784166540', href: 'tel:085784166540' },
     ];
 
     const socialLinks = [
@@ -101,21 +104,39 @@ const Contact = () => {
                         <motion.div variants={itemVariants} className="space-y-8">
                             {/* Info Cards */}
                             <div className="space-y-4">
-                                {contactInfo.map((info, index) => (
-                                    <motion.div
-                                        key={info.label}
-                                        className="glass-card flex items-center gap-4 py-4"
-                                        whileHover={{ y: -4, x: 4 }}
-                                        transition={{ type: 'spring', stiffness: 400, damping: 17 }}
-                                    >
-                                        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500/20 to-purple-500/20 flex items-center justify-center">
-                                            <info.icon className="text-xl text-cyan-400" />
-                                        </div>
-                                        <div>
-                                            <p className="text-white/50 text-sm">{info.label}</p>
-                                            <p className="text-white font-medium">{info.value}</p>
-                                        </div>
-                                    </motion.div>
+                                {contactInfo.map((info) => (
+                                    info.href ? (
+                                        <motion.a
+                                            key={info.label}
+                                            href={info.href}
+                                            className="glass-card flex items-center gap-4 py-4"
+                                            whileHover={{ y: -4, x: 4 }}
+                                            transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+                                        >
+                                            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500/20 to-purple-500/20 flex items-center justify-center">
+                                                <info.icon className="text-xl text-cyan-400" />
+                                            </div>
+                                            <div>
+                                                <p className="text-white/50 text-sm">{info.label}</p>
+                                                <p className="text-white font-medium">{info.value}</p>
+                                            </div>
+                                        </motion.a>
+                                    ) : (
+                                        <motion.div
+                                            key={info.label}
+                                            className="glass-card flex items-center gap-4 py-4"
+                                            whileHover={{ y: -4, x: 4 }}
+                                            transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+                                        >
+                                            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500/20 to-purple-500/20 flex items-center justify-center">
+                                                <info.icon className="text-xl text-cyan-400" />
+                                            </div>
+                                            <div>
+                                                <p className="text-white/50 text-sm">{info.label}</p>
+                                                <p className="text-white font-medium">{info.value}</p>
+                                            </div>
+                                        </motion.div>
+                                    )
                                 ))}
                             </div>
 
@@ -127,6 +148,8 @@ const Contact = () => {
                                         <motion.a
                                             key={social.label}
                                             href={social.href}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
                                             className="w-12 h-12 rounded-xl glass flex items-center justify-center text-white/60 hover:text-cyan-400 transition-colors"
                                             whileHover={{ y: -8, scale: 1.1 }}
                                             whileTap={{ scale: 0.95 }}
@@ -206,16 +229,6 @@ const Contact = () => {
                             </motion.button>
                         </motion.form>
                     </div>
-                </motion.div>
-
-                {/* Footer */}
-                <motion.div
-                    variants={itemVariants}
-                    className="text-center mt-20 pt-8 border-t border-white/10"
-                >
-                    <p className="text-white/40 text-sm">
-                        © {new Date().getFullYear()} Anti-Gravity Portfolio. Built with 💜 using React & Framer Motion
-                    </p>
                 </motion.div>
             </div>
         </section>
