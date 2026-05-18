@@ -28,7 +28,9 @@ const Navbar = () => {
     const navItems = [
         { name: 'Home', to: 'hero' },
         { name: 'About', to: 'about' },
+        { name: 'Education', to: 'education' },
         { name: 'Skills', to: 'skills' },
+        { name: 'Experience', to: 'experience' },
         { name: 'Projects', to: 'projects' },
         { name: 'Contact', to: 'contact' },
     ];
@@ -39,7 +41,7 @@ const Navbar = () => {
                 backgroundColor: navBackground,
                 backdropFilter: navBlur,
             }}
-            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'py-4 border-b border-white/10' : 'py-6'
+            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'py-3 border-b border-white/5' : 'py-6'
                 }`}
         >
             <div className="container mx-auto px-6 flex items-center justify-between">
@@ -55,7 +57,7 @@ const Navbar = () => {
                 </motion.a>
 
                 {/* Desktop Navigation */}
-                <div className="hidden md:flex items-center gap-8">
+                <div className="hidden md:flex items-center gap-6">
                     {navItems.map((item, index) => (
                         <motion.div
                             key={item.name}
@@ -72,7 +74,7 @@ const Navbar = () => {
                                 className="text-white/70 hover:text-white cursor-pointer relative group transition-colors"
                             >
                                 {item.name}
-                                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-cyan-400 to-purple-500 group-hover:w-full transition-all duration-300" />
+                                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyan-400 group-hover:w-full transition-all duration-300" />
                             </Link>
                         </motion.div>
                     ))}

@@ -1,29 +1,18 @@
-import { useState, useEffect } from 'react';
-import { AnimatePresence } from 'framer-motion';
-
 // Components
 import Preloader from './components/Preloader';
 import Navbar from './components/Navbar';
+import Footer from './components/Footer';
 
 // Sections
 import Hero from './sections/Hero';
 import About from './sections/About';
+import Education from './sections/Education';
 import Skills from './sections/Skills';
+import Experience from './sections/Experience';
 import Projects from './sections/Projects';
 import Contact from './sections/Contact';
 
 function App() {
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    // Wait for preloader to finish
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 2500);
-
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
     <>
       {/* Preloader */}
@@ -36,10 +25,15 @@ function App() {
       <main className="relative">
         <Hero />
         <About />
+        <Education />
         <Skills />
+        <Experience />
         <Projects />
         <Contact />
       </main>
+
+      {/* Footer */}
+      <Footer />
     </>
   );
 }

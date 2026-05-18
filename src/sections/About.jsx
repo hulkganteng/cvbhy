@@ -29,10 +29,22 @@ const About = () => {
         },
     };
 
-    const stats = [
-        { number: '5+', label: 'Years Experience', icon: HiLightningBolt },
-        { number: '50+', label: 'Projects Completed', icon: HiCode },
-        { number: '30+', label: 'Happy Clients', icon: HiSparkles },
+    const focusAreas = [
+        {
+            icon: HiCode,
+            title: 'Frontend Development',
+            desc: 'Building responsive UIs with React, Tailwind, and modern web tooling.',
+        },
+        {
+            icon: HiLightningBolt,
+            title: 'Backend Development',
+            desc: 'Crafting reliable APIs and services with PHP, Laravel, and Node.js (Express).',
+        },
+        {
+            icon: HiSparkles,
+            title: 'Graphic Design',
+            desc: 'Designing clean visual identities and assets with CorelDRAW.',
+        },
     ];
 
     return (
@@ -59,7 +71,7 @@ const About = () => {
                             transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
                         >
                             {/* Outer Glow */}
-                            <div className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-500 via-purple-500 to-pink-500 blur-2xl opacity-30" />
+                            <div className="absolute inset-0 rounded-full bg-cyan-500/30 blur-2xl opacity-50" />
 
                             {/* Holographic Border */}
                             <div className="holographic relative z-10">
@@ -87,7 +99,7 @@ const About = () => {
                                 animate={{ rotate: -360 }}
                                 transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
                             >
-                                <HiSparkles className="text-xl text-purple-400" />
+                                <HiSparkles className="text-xl text-cyan-400/70" />
                             </motion.div>
                         </motion.div>
                     </motion.div>
@@ -115,31 +127,31 @@ const About = () => {
                             className="glass-card"
                         >
                             <p className="text-white/70 text-lg leading-relaxed mb-6">
-                                Saya adalah Web Developer dengan fokus pada Frontend Development, membangun antarmuka web yang modern, responsif, dan berorientasi pada pengalaman pengguna. Saya terbiasa mengolah ide menjadi tampilan yang fungsional dan menarik.
+                                I am a Web Developer with a strong focus on frontend engineering, building modern, responsive interfaces with a user-centered approach. I enjoy turning ideas into functional, well-crafted experiences.
                             </p>
                             <p className="text-white/60 leading-relaxed mb-6">
-                                Dengan React sebagai fondasi frontend dan Node.js untuk mendukung kebutuhan backend, saya berfokus pada pengembangan solusi web yang efektif, scalable, dan siap digunakan di dunia nyata. Setiap baris kode saya tulis dengan tujuan yang jelas: hasil yang nyata dan berdampak.
+                                I work primarily with React on the frontend and Node.js or PHP/Laravel on the backend, delivering web solutions that are scalable, maintainable, and production-ready. Every line of code is written with intent: to produce work that is real and impactful.
                             </p>
                             <p className="text-white/60 italic leading-relaxed">
-                                BHY_Dev adalah representasi dari komitmen saya dalam menciptakan produk digital yang tidak hanya terlihat baik, tetapi juga bekerja dengan optimal.
+                                BHY_Dev reflects my commitment to crafting digital products that not only look good, but also perform reliably.
                             </p>
                         </motion.div>
 
-                        {/* Stats */}
+                        {/* Focus Areas */}
                         <motion.div
                             variants={itemVariants}
-                            className="grid grid-cols-3 gap-4"
+                            className="grid grid-cols-1 sm:grid-cols-3 gap-4"
                         >
-                            {stats.map((stat, index) => (
+                            {focusAreas.map((area) => (
                                 <motion.div
-                                    key={stat.label}
-                                    className="glass-card text-center py-6"
-                                    whileHover={{ y: -8, scale: 1.02 }}
+                                    key={area.title}
+                                    className="glass-card"
+                                    whileHover={{ y: -4, scale: 1.01 }}
                                     transition={{ type: 'spring', stiffness: 400, damping: 17 }}
                                 >
-                                    <stat.icon className="text-2xl text-cyan-400 mx-auto mb-2" />
-                                    <div className="text-3xl font-bold neon-text">{stat.number}</div>
-                                    <div className="text-xs text-white/50 mt-1">{stat.label}</div>
+                                    <area.icon className="text-2xl text-cyan-400 mb-3" />
+                                    <h3 className="font-semibold text-white mb-2">{area.title}</h3>
+                                    <p className="text-white/60 text-sm">{area.desc}</p>
                                 </motion.div>
                             ))}
                         </motion.div>

@@ -1,6 +1,7 @@
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import { useRef, useState } from 'react';
-import { HiExternalLink, HiCode, HiX } from 'react-icons/hi';
+import { HiExternalLink, HiX } from 'react-icons/hi';
+import { FaGithub } from 'react-icons/fa';
 
 const Projects = () => {
     const ref = useRef(null);
@@ -11,42 +12,38 @@ const Projects = () => {
         {
             id: 1,
             title: 'Smartcorn',
-            description: 'Sebuah Website untuk Kesehatan jagung anda Dilengkapi dengan AI deteksi Penyakit.',
+            description: 'A web application for monitoring corn crop health, featuring an AI-powered disease detection module.',
             image: '/Smartcorn.png',
             tags: ['React', 'AI', 'Tailwind'],
             liveUrl: 'https://github.com/hulkganteng/SmartcornFront.git',
             codeUrl: 'https://github.com/hulkganteng/SmartcornFront.git',
-            color: '#00E5FF',
         },
         {
             id: 2,
             title: 'Website Pondok Pesantren Assyafiiyah',
-            description: 'Sebuah Website Pondok Pesantren Bergaya Modern dengan fitur informasi lengkap.',
+            description: 'A modern informational website for Pondok Pesantren Assyafiiyah, presenting the institution profile, programs, and announcements.',
             image: '/Website Pondok.png',
             tags: ['React', 'CSS', 'Modern UI'],
             liveUrl: 'https://github.com/hulkganteng/webpondokfront.git',
             codeUrl: 'https://github.com/hulkganteng/webpondokfront.git',
-            color: '#A855F7',
         },
         {
             id: 3,
             title: 'Aplikasi Logistik keluar Masuk barang PTB',
-            description: 'Web Aplikasi Untuk Pencatatan truk Keluar Masuk Barang operasional PTB.',
+            description: 'An internal web application for recording inbound and outbound truck shipments to support PTB operational logistics.',
             image: '/Aplikasi Logistik keluar Masuk Barang PTB.png',
             tags: ['Express JS', 'Node', 'Database'],
             liveUrl: 'https://github.com/hulkganteng/frontendlogptb.git',
             codeUrl: 'https://github.com/hulkganteng/frontendlogptb.git',
-            color: '#EC4899',
         },
         {
             id: 4,
             title: 'Aplikasi Rapor Digital Madin Assyafi\'iyah',
-            description: 'Aplikasi Raport Digital Berbasis Web untuk mempermudah administrasi nilai santri.',
+            description: 'A web-based digital report-card application that streamlines student grade administration for Madrasah Diniyah Assyafi\'iyah.',
             image: '/Aplikasi Rapor Digital.png',
             tags: ['PHP', 'Laravel', 'MySQL'],
             liveUrl: 'https://github.com/hulkganteng/E-Raport-MADIN.git',
             codeUrl: 'https://github.com/hulkganteng/E-Raport-MADIN.git',
-            color: '#1B8FFF',
         },
     ];
 
@@ -116,11 +113,11 @@ const Projects = () => {
                             className="project-card group cursor-pointer"
                             onClick={() => setSelectedProject(project)}
                         >
-                            {/* Neon Border Glow */}
+                            {/* Cyan Border Glow */}
                             <div
                                 className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10"
                                 style={{
-                                    boxShadow: `0 0 30px ${project.color}40, inset 0 0 30px ${project.color}10`,
+                                    boxShadow: '0 0 22px rgba(34, 211, 238, 0.18), inset 0 0 22px rgba(34, 211, 238, 0.05)',
                                 }}
                             />
 
@@ -145,6 +142,15 @@ const Projects = () => {
                                         </span>
                                     ))}
                                 </div>
+                                <a
+                                    href={project.liveUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="inline-flex items-center gap-2 mt-4 text-sm text-cyan-400 hover:text-cyan-300 transition-colors"
+                                >
+                                    View on GitHub <HiExternalLink />
+                                </a>
                             </div>
                         </motion.div>
                     ))}
@@ -202,26 +208,17 @@ const Projects = () => {
                             </div>
 
                             {/* Buttons */}
-                            <div className="flex gap-4">
-                                <motion.a
-                                    href={selectedProject.liveUrl}
-                                    className="btn-primary flex-1 justify-center"
-                                    whileHover={{ y: -4 }}
-                                    whileTap={{ scale: 0.98 }}
-                                >
-                                    <HiExternalLink />
-                                    Live Demo
-                                </motion.a>
-                                <motion.a
-                                    href={selectedProject.codeUrl}
-                                    className="btn-secondary flex-1 justify-center"
-                                    whileHover={{ y: -4 }}
-                                    whileTap={{ scale: 0.98 }}
-                                >
-                                    <HiCode />
-                                    View Code
-                                </motion.a>
-                            </div>
+                            <motion.a
+                                href={selectedProject.liveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="btn-primary w-full justify-center"
+                                whileHover={{ y: -4 }}
+                                whileTap={{ scale: 0.98 }}
+                            >
+                                <FaGithub />
+                                View on GitHub
+                            </motion.a>
                         </motion.div>
                     </motion.div>
                 )}

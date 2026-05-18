@@ -1,5 +1,6 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
+import { Link as ScrollLink } from 'react-scroll';
 import { HiArrowRight, HiDownload } from 'react-icons/hi';
 import FloatingParticles from '../components/FloatingParticles';
 
@@ -48,16 +49,15 @@ const Hero = () => {
                 className="absolute inset-0"
                 style={{
                     background: `
-            radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0, 229, 255, 0.15) 0%, transparent 50%),
-            radial-gradient(ellipse 60% 40% at 80% 60%, rgba(168, 85, 247, 0.1) 0%, transparent 50%),
-            radial-gradient(ellipse 50% 30% at 20% 80%, rgba(236, 72, 153, 0.1) 0%, transparent 50%),
+            radial-gradient(ellipse 80% 50% at 50% -20%, rgba(34, 211, 238, 0.12) 0%, transparent 50%),
+            radial-gradient(ellipse 60% 40% at 80% 60%, rgba(56, 189, 248, 0.08) 0%, transparent 50%),
             #0A0F14
           `,
                 }}
             />
 
             {/* Floating Particles */}
-            <FloatingParticles count={40} />
+            <FloatingParticles count={20} />
 
             {/* Parallax Background Layer */}
             <motion.div
@@ -65,7 +65,7 @@ const Hero = () => {
                 style={{ y, opacity }}
             >
                 <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-cyan-500/5 blur-3xl" />
-                <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-purple-500/5 blur-3xl" />
+                <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-sky-500/5 blur-3xl" />
             </motion.div>
 
             {/* Content */}
@@ -92,21 +92,21 @@ const Hero = () => {
                     </motion.div>
 
                     {/* Main Title */}
-                    <motion.h1
-                        variants={itemVariants}
-                        className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 leading-tight"
-                    >
-                        <span className="text-white">Hello, I'm </span>
-                        <br />
-                        <span className="neon-text text-4xl md:text-6xl lg:text-7xl">Muhammad Lukman Al Khakim</span>
-                    </motion.h1>
+                    <motion.div variants={itemVariants} className="mb-6">
+                        <p className="text-sm md:text-base uppercase tracking-[0.3em] text-white/50 mb-3">
+                            Hello, I'm
+                        </p>
+                        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight">
+                            <span className="neon-text">Muhammad Lukman Al Khakim</span>
+                        </h1>
+                    </motion.div>
 
                     {/* Tagline */}
                     <motion.p
                         variants={itemVariants}
                         className="text-xl md:text-2xl lg:text-3xl text-white/60 mb-4 font-light"
                     >
-                        Engineering the Future
+                        Frontend Developer & Graphic Designer
                     </motion.p>
 
                     {/* Subtitle */}
@@ -114,7 +114,7 @@ const Hero = () => {
                         variants={itemVariants}
                         className="text-lg text-white/40 mb-12 max-w-2xl mx-auto"
                     >
-                        FE Developer - Desain Grafis
+                        Building modern, responsive web experiences with React, Laravel, and clean visual design.
                     </motion.p>
 
                     {/* CTA Buttons */}
@@ -122,25 +122,22 @@ const Hero = () => {
                         variants={itemVariants}
                         className="flex flex-col sm:flex-row items-center justify-center gap-4"
                     >
-                        <motion.button
-                            className="btn-primary"
-                            whileHover={{ y: -8, scale: 1.02 }}
-                            whileTap={{ scale: 0.98 }}
-                            transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+                        <ScrollLink
+                            to="projects"
+                            smooth
+                            duration={800}
+                            offset={-80}
+                            className="btn-primary cursor-pointer"
                         >
                             View Projects
                             <HiArrowRight className="text-lg" />
-                        </motion.button>
+                        </ScrollLink>
 
-                        <motion.button
-                            className="btn-secondary"
-                            whileHover={{ y: -8, scale: 1.02 }}
-                            whileTap={{ scale: 0.98 }}
-                            transition={{ type: 'spring', stiffness: 400, damping: 17 }}
-                        >
+                        {/* TODO: place your CV at public/cv.pdf so this download works. */}
+                        <a href="/cv.pdf" download className="btn-secondary">
                             Download CV
                             <HiDownload className="text-lg" />
-                        </motion.button>
+                        </a>
                     </motion.div>
                 </motion.div>
             </motion.div>
