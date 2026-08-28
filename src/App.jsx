@@ -1,45 +1,51 @@
-import { useState, useEffect } from 'react';
-import { AnimatePresence } from 'framer-motion';
-
+import { useState } from 'react';
 // Components
-import Preloader from './components/Preloader';
 import Navbar from './components/Navbar';
+import ScrollProgress from './components/ScrollProgress';
+import BackToTop from './components/BackToTop';
+import SEO from './components/SEO';
+import AdminModal from './components/AdminModal';
 
 // Sections
 import Hero from './sections/Hero';
 import About from './sections/About';
+import Experience from './sections/Experience';
+import Education from './sections/Education';
 import Skills from './sections/Skills';
 import Projects from './sections/Projects';
 import Contact from './sections/Contact';
 
 function App() {
-  const [isLoading, setIsLoading] = useState(true);
+  const [isAdminOpen, setIsAdminOpen] = useState(false);
+  const [refreshKey, setRefreshKey] = useState(0);
 
-  useEffect(() => {
-    // Wait for preloader to finish
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 2500);
-
-    return () => clearTimeout(timer);
-  }, []);
+  const handleDataUpdated = () => {
+    setRefreshKey((prev) => prev + 1);
+  };
 
   return (
     <>
-      {/* Preloader */}
-      <Preloader />
+      <SEO />
+      <ScrollProgress />
+      <Navbar onOpenAdmin={() => setIsAdminOpen(true)} />
 
-      {/* Navigation */}
-      <Navbar />
-
-      {/* Main Content */}
       <main className="relative">
         <Hero />
         <About />
+        <Education />
+        <Experience />
         <Skills />
-        <Projects />
+        <Projects key={refreshKey} onOpenAdmin={() => setIsAdminOpen(true)} />
         <Contact />
       </main>
+
+      <BackToTop />
+
+      <AdminModal
+        isOpen={isAdminOpen}
+        onClose={() => setIsAdminOpen(false)}
+        onDataUpdated={handleDataUpdated}
+      />
     </>
   );
 }

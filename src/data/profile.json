@@ -1,0 +1,72 @@
+{
+  "name": "Muhammad Lukman Al Khakim",
+  "shortName": "BHY_DEV",
+  "logo": "/logo.png",
+  "title": "Frontend Developer & Desain Grafis",
+  "tagline": "Fresh Graduate · Frontend Developer & Desain Grafis",
+  "profileImage": "/profile.png",
+  "cvFile": "/cv.pdf",
+  "available": true,
+  "availabilityText": "Open untuk project baru",
+  "hero": {
+    "greeting": "Halo, saya",
+    "subtitle": "Saya bikin web yang rapi, cepat, dan beneran dipake orang. Berbasis di Gresik.",
+    "primaryCtaLabel": "Lihat Project",
+    "secondaryCtaLabel": "Download CV"
+  },
+  "about": {
+    "label": "Tentang Saya",
+    "headingTop": "Sedikit Cerita",
+    "headingBottom": "Tentang Saya",
+    "paragraphs": [
+      "Saya fresh graduate yang fokus di frontend development. Sehari-hari ngoding pakai React dan Tailwind CSS, tapi juga bisa handle backend kalau pakai Node.js atau Laravel.",
+      "Punya pengalaman magang di PT PTB sebagai IT, di mana saya bikin aplikasi pencatatan logistik dari nol. Selain ngoding, saya juga bisa desain grafis pakai CorelDRAW buat kebutuhan branding dan cetak."
+    ],
+    "quote": ""
+  },
+  "stats": [
+    { "number": "4", "label": "Project Selesai", "icon": "HiCode" },
+    { "number": "1", "label": "Magang", "icon": "HiBriefcase" },
+    { "number": "3", "label": "Tech Stack Utama", "icon": "HiSparkles" }
+  ],
+  "contact": {
+    "label": "Kontak",
+    "headingTop": "Mau Ngobrol",
+    "headingBottom": "atau Kerja Bareng?",
+    "subtitle": "Kalau ada project yang cocok atau cuma mau tanya-tanya, silakan hubungi saya.",
+    "email": "bopupalukman@gmail.com",
+    "phone": "085784166540",
+    "location": "Gresik, Jawa Timur",
+    "formProvider": {
+      "type": "formspree",
+      "endpoint": "https://formspree.io/f/your-id-here"
+    }
+  },
+  "social": [
+    {
+      "platform": "github",
+      "url": "https://github.com/hulkganteng",
+      "label": "GitHub",
+      "icon": "FaGithub"
+    },
+    {
+      "platform": "instagram",
+      "url": "https://instagram.com/lukman_bhyta",
+      "label": "Instagram",
+      "icon": "FaInstagram"
+    },
+    {
+      "platform": "facebook",
+      "url": "https://facebook.com/Lukmanbopupa",
+      "label": "Facebook",
+      "icon": "FaFacebook"
+    }
+  ],
+  "seo": {
+    "title": "Muhammad Lukman Al Khakim | Frontend Developer & Desain Grafis - Gresik",
+    "description": "Portfolio Muhammad Lukman Al Khakim — Fresh Graduate Frontend Developer dari Gresik. Spesialis React, Tailwind CSS, Node.js, dan Desain Grafis.",
+    "keywords": "Muhammad Lukman Al Khakim, frontend developer, React, Tailwind CSS, Gresik, BHY_DEV, portfolio, desain grafis",
+    "ogImage": "https://bhydev.my.id/og-image.png",
+    "siteUrl": "https://bhydev.my.id"
+  }
+}

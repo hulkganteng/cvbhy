@@ -1,0 +1,77 @@
+{
+  "categories": ["Frontend", "Backend", "Design", "Tools"],
+  "items": [
+    {
+      "name": "React",
+      "icon": "SiReact",
+      "color": "#61DAFB",
+      "category": "Frontend"
+    },
+    {
+      "name": "JavaScript",
+      "icon": "SiJavascript",
+      "color": "#F7DF1E",
+      "category": "Frontend"
+    },
+    {
+      "name": "HTML",
+      "icon": "SiHtml5",
+      "color": "#E34F26",
+      "category": "Frontend"
+    },
+    {
+      "name": "CSS",
+      "icon": "SiCss3",
+      "color": "#1572B6",
+      "category": "Frontend"
+    },
+    {
+      "name": "Tailwind CSS",
+      "icon": "SiTailwindcss",
+      "color": "#06B6D4",
+      "category": "Frontend"
+    },
+    {
+      "name": "Node.js",
+      "icon": "SiNodedotjs",
+      "color": "#339933",
+      "category": "Backend"
+    },
+    {
+      "name": "Express.js",
+      "icon": "SiExpress",
+      "color": "#FFFFFF",
+      "category": "Backend"
+    },
+    {
+      "name": "PHP",
+      "icon": "SiPhp",
+      "color": "#777BB4",
+      "category": "Backend"
+    },
+    {
+      "name": "Laravel",
+      "icon": "SiLaravel",
+      "color": "#FF2D20",
+      "category": "Backend"
+    },
+    {
+      "name": "MySQL",
+      "icon": "SiMysql",
+      "color": "#4479A1",
+      "category": "Backend"
+    },
+    {
+      "name": "CorelDRAW",
+      "icon": "SiCoreldraw",
+      "color": "#00891A",
+      "category": "Design"
+    },
+    {
+      "name": "Git",
+      "icon": "SiGit",
+      "color": "#F05032",
+      "category": "Tools"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "id": 1,
+    "role": "IT Intern",
+    "company": "PT PTB",
+    "location": "Gresik",
+    "type": "Magang",
+    "startDate": "2024",
+    "endDate": "2024 (1 bulan)",
+    "current": false,
+    "description": "Magang di divisi IT, handle kebutuhan teknis perusahaan termasuk membangun aplikasi pencatatan logistik.",
+    "achievements": [
+      "Bangun aplikasi web pencatatan keluar-masuk truk dan barang",
+      "Belajar alur kerja operasional perusahaan secara langsung",
+      "Koordinasi dengan tim lapangan soal kebutuhan fitur aplikasi"
+    ],
+    "tech": ["Express.js", "Node.js", "MySQL", "React"]
+  }
+]

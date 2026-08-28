@@ -1,221 +1,200 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
-import { HiMail, HiLocationMarker, HiPhone, HiPaperAirplane } from 'react-icons/hi';
-import { FaGithub, FaFacebook, FaInstagram } from 'react-icons/fa';
+import { HiMail, HiLocationMarker, HiPhone, HiPaperAirplane, HiCheckCircle, HiExclamationCircle } from 'react-icons/hi';
+import profile from '../data/profile.json';
+import { getIcon } from '../utils/iconMap';
 
 const Contact = () => {
     const ref = useRef(null);
-    const isInView = useInView(ref, { once: true, margin: '-100px' });
+    const isInView = useInView(ref, { once: true, margin: '-80px' });
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const [formData, setFormData] = useState({
-        name: '',
-        email: '',
-        message: '',
-    });
+    const [status, setStatus] = useState({ type: null, message: '' });
+    const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+
+    const contactInfo = [
+        { icon: HiMail, label: 'Email', value: profile.contact.email, href: `mailto:${profile.contact.email}` },
+        { icon: HiLocationMarker, label: 'Lokasi', value: profile.contact.location },
+        { icon: HiPhone, label: 'Telepon', value: profile.contact.phone, href: `tel:${profile.contact.phone}` },
+    ];
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setStatus({ type: null, message: '' });
+
+        if (formData.message.trim().length < 10) {
+            setStatus({ type: 'error', message: 'Pesan terlalu singkat (minimal 10 karakter).' });
+            return;
+        }
+
         setIsSubmitting(true);
 
-        // Simulate form submission
-        await new Promise((resolve) => setTimeout(resolve, 2000));
+        const endpoint = profile.contact.formProvider?.endpoint;
+        const isFormspree = profile.contact.formProvider?.type === 'formspree';
 
-        setIsSubmitting(false);
-        setFormData({ name: '', email: '', message: '' });
-        alert('Message sent successfully!');
+        try {
+            if (isFormspree && endpoint && !endpoint.includes('your-id-here')) {
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                    body: JSON.stringify(formData),
+                });
+                if (!res.ok) throw new Error('Network error');
+            } else {
+                await new Promise((r) => setTimeout(r, 1200));
+            }
+            setFormData({ name: '', email: '', message: '' });
+            setStatus({ type: 'success', message: 'Pesan berhasil dikirim!' });
+        } catch {
+            setStatus({ type: 'error', message: 'Gagal mengirim pesan. Coba lagi nanti.' });
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     const handleChange = (e) => {
-        setFormData({
-            ...formData,
-            [e.target.name]: e.target.value,
-        });
-    };
-
-    const contactInfo = [
-        { icon: HiMail, label: 'Email', value: 'bopupalukman@gmail.com' },
-        { icon: HiLocationMarker, label: 'Location', value: 'Gresik Regency' },
-        { icon: HiPhone, label: 'Phone', value: '085784166540' },
-    ];
-
-    const socialLinks = [
-        { icon: FaFacebook, href: 'https://facebook.com/Lukmanbopupa', label: 'Facebook' },
-        { icon: FaInstagram, href: 'https://instagram.com/lukman_bhyta', label: 'Instagram' },
-        { icon: FaGithub, href: 'https://github.com/hulkganteng', label: 'GitHub' },
-    ];
-
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.2,
-            },
-        },
-    };
-
-    const itemVariants = {
-        hidden: { opacity: 0, y: 40 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: {
-                duration: 0.8,
-                ease: [0.23, 1, 0.32, 1],
-            },
-        },
+        setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
     return (
-        <section id="contact" className="relative py-32 overflow-hidden">
-            {/* Background */}
-            <div className="absolute inset-0 bg-gradient-to-t from-purple-500/5 via-transparent to-transparent" />
+        <section id="contact" className="relative overflow-hidden">
+            <div className="glow-orb w-[350px] h-[350px] top-0 right-0 bg-[var(--accent-2)]" style={{ opacity: 0.04 }} />
 
-            <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent" />
-
-            <div className="container relative z-10">
+            <div className="container max-w-4xl mx-auto relative z-10">
                 <motion.div
                     ref={ref}
-                    variants={containerVariants}
-                    initial="hidden"
-                    animate={isInView ? 'visible' : 'hidden'}
+                    initial={{ opacity: 0, y: 40 }}
+                    animate={isInView ? { opacity: 1, y: 0 } : {}}
+                    transition={{ duration: 0.7 }}
                 >
-                    {/* Section Title */}
-                    <motion.div
-                        variants={itemVariants}
-                        className="text-center mb-16"
-                    >
-                        <span className="text-cyan-400 text-sm font-medium tracking-wider uppercase">
-                            Get In Touch
-                        </span>
-                        <h2 className="text-4xl md:text-5xl font-bold mt-2">
-                            Let's <span className="neon-text">Connect</span>
-                        </h2>
-                        <p className="text-white/50 mt-4 max-w-xl mx-auto">
-                            Have a project in mind or just want to chat? I'd love to hear from you.
-                        </p>
-                    </motion.div>
+                    <p className="section-label">{profile.contact.label}</p>
+                    <h2 className="mb-3">
+                        {profile.contact.headingTop}{' '}
+                        <span className="gradient-text">{profile.contact.headingBottom}</span>
+                    </h2>
+                    <p className="text-[var(--text-muted)] mb-10 max-w-lg">
+                        {profile.contact.subtitle}
+                    </p>
 
-                    <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
+                    <div className="grid lg:grid-cols-2 gap-8">
                         {/* Contact Info */}
-                        <motion.div variants={itemVariants} className="space-y-8">
-                            {/* Info Cards */}
-                            <div className="space-y-4">
-                                {contactInfo.map((info, index) => (
-                                    <motion.div
+                        <div className="space-y-3">
+                            {contactInfo.map((info) => {
+                                const Tag = info.href ? 'a' : 'div';
+                                const props = info.href ? { href: info.href } : {};
+                                return (
+                                    <Tag
                                         key={info.label}
-                                        className="glass-card flex items-center gap-4 py-4"
-                                        whileHover={{ y: -4, x: 4 }}
-                                        transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+                                        {...props}
+                                        className="card flex items-center gap-4 py-4"
                                     >
-                                        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500/20 to-purple-500/20 flex items-center justify-center">
-                                            <info.icon className="text-xl text-cyan-400" />
+                                        <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[var(--accent)]/15 to-[var(--accent-2)]/15 flex items-center justify-center shrink-0">
+                                            <info.icon className="text-[var(--accent)]" />
                                         </div>
                                         <div>
-                                            <p className="text-white/50 text-sm">{info.label}</p>
-                                            <p className="text-white font-medium">{info.value}</p>
+                                            <p className="text-xs text-[var(--text-muted)]">{info.label}</p>
+                                            <p className="text-sm font-medium break-all">{info.value}</p>
                                         </div>
-                                    </motion.div>
-                                ))}
-                            </div>
+                                    </Tag>
+                                );
+                            })}
 
-                            {/* Social Links */}
-                            <div>
-                                <p className="text-white/50 text-sm mb-4">Find me on</p>
-                                <div className="flex gap-4">
-                                    {socialLinks.map((social) => (
-                                        <motion.a
-                                            key={social.label}
-                                            href={social.href}
-                                            className="w-12 h-12 rounded-xl glass flex items-center justify-center text-white/60 hover:text-cyan-400 transition-colors"
-                                            whileHover={{ y: -8, scale: 1.1 }}
-                                            whileTap={{ scale: 0.95 }}
-                                            transition={{ type: 'spring', stiffness: 400, damping: 17 }}
-                                        >
-                                            <social.icon className="text-xl" />
-                                        </motion.a>
-                                    ))}
+                            {/* Social */}
+                            <div className="pt-4">
+                                <p className="text-xs text-[var(--text-muted)] mb-3 font-medium uppercase tracking-wider">Sosial Media</p>
+                                <div className="flex gap-3">
+                                    {profile.social.map((social) => {
+                                        const Icon = getIcon(social.icon);
+                                        return (
+                                            <a
+                                                key={social.label}
+                                                href={social.url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                aria-label={social.label}
+                                                className="w-11 h-11 rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--accent)] hover:border-[var(--border-hover)] hover:shadow-[0_0_12px_var(--accent-glow)] transition-all"
+                                            >
+                                                <Icon className="text-lg" />
+                                            </a>
+                                        );
+                                    })}
                                 </div>
                             </div>
-                        </motion.div>
+                        </div>
 
-                        {/* Contact Form */}
-                        <motion.form
-                            variants={itemVariants}
-                            onSubmit={handleSubmit}
-                            className="glass-card space-y-6"
-                        >
+                        {/* Form */}
+                        <form onSubmit={handleSubmit} className="card space-y-4" noValidate>
                             <div>
-                                <label className="block text-white/60 text-sm mb-2">Name</label>
+                                <label htmlFor="name" className="block text-xs text-[var(--text-muted)] mb-1.5 font-medium">Nama</label>
                                 <input
+                                    id="name"
                                     type="text"
                                     name="name"
                                     value={formData.name}
                                     onChange={handleChange}
                                     required
                                     className="input-field"
-                                    placeholder="John Doe"
+                                    placeholder="Nama kamu"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-white/60 text-sm mb-2">Email</label>
+                                <label htmlFor="email" className="block text-xs text-[var(--text-muted)] mb-1.5 font-medium">Email</label>
                                 <input
+                                    id="email"
                                     type="email"
                                     name="email"
                                     value={formData.email}
                                     onChange={handleChange}
                                     required
                                     className="input-field"
-                                    placeholder="john@example.com"
+                                    placeholder="email@contoh.com"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-white/60 text-sm mb-2">Message</label>
+                                <label htmlFor="message" className="block text-xs text-[var(--text-muted)] mb-1.5 font-medium">Pesan</label>
                                 <textarea
+                                    id="message"
                                     name="message"
                                     value={formData.message}
                                     onChange={handleChange}
                                     required
-                                    rows={5}
+                                    rows={4}
+                                    minLength={10}
                                     className="input-field resize-none"
-                                    placeholder="Your message..."
+                                    placeholder="Tulis pesan kamu di sini..."
                                 />
                             </div>
 
-                            <motion.button
+                            {status.type && (
+                                <div className={`flex items-center gap-2 text-sm ${status.type === 'success' ? 'text-emerald-400' : 'text-red-400'}`}>
+                                    {status.type === 'success' ? <HiCheckCircle /> : <HiExclamationCircle />}
+                                    <span>{status.message}</span>
+                                </div>
+                            )}
+
+                            <button
                                 type="submit"
-                                className="btn-primary w-full justify-center"
-                                whileHover={{ y: -8 }}
-                                whileTap={{ scale: 0.98 }}
+                                className="btn-primary w-full justify-center disabled:opacity-50 disabled:cursor-not-allowed"
                                 disabled={isSubmitting}
                             >
-                                {isSubmitting ? (
-                                    <div className="loading-dots">
-                                        <div className="loading-dot" style={{ width: 8, height: 8 }} />
-                                        <div className="loading-dot" style={{ width: 8, height: 8 }} />
-                                        <div className="loading-dot" style={{ width: 8, height: 8 }} />
-                                    </div>
-                                ) : (
-                                    <>
-                                        Send Message
-                                        <HiPaperAirplane className="text-lg rotate-90" />
-                                    </>
+                                {isSubmitting ? 'Mengirim...' : (
+                                    <>Kirim Pesan <HiPaperAirplane className="rotate-90" /></>
                                 )}
-                            </motion.button>
-                        </motion.form>
+                            </button>
+                        </form>
                     </div>
-                </motion.div>
 
-                {/* Footer */}
-                <motion.div
-                    variants={itemVariants}
-                    className="text-center mt-20 pt-8 border-t border-white/10"
-                >
-                    <p className="text-white/40 text-sm">
-                        © {new Date().getFullYear()} Anti-Gravity Portfolio. Built with 💜 using React & Framer Motion
-                    </p>
+                    {/* Footer */}
+                    <div className="flex flex-col items-center mt-16 pt-6 border-t border-[var(--border-color)] gap-2">
+                        <div className="flex items-center gap-2">
+                            <img src={profile.logo} alt={profile.shortName} className="w-6 h-6 rounded object-contain" />
+                            <span className="text-sm font-bold gradient-text">{profile.shortName}</span>
+                        </div>
+                        <p className="text-[var(--text-muted)] text-xs">
+                            © {new Date().getFullYear()} {profile.name}
+                        </p>
+                    </div>
                 </motion.div>
             </div>
         </section>

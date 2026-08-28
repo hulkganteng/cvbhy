@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "level": "SD",
+    "institution": "SDN Bedilan",
+    "logo": "/SD.jpg",
+    "startDate": "2010",
+    "endDate": "2016"
+  },
+  {
+    "id": 2,
+    "level": "SMP",
+    "institution": "SMPN 1 Bungah",
+    "logo": "/SMP.jpg",
+    "startDate": "2016",
+    "endDate": "2019"
+  },
+  {
+    "id": 3,
+    "level": "SMA",
+    "institution": "MAN 1 Gresik",
+    "logo": "/SMA.png",
+    "startDate": "2019",
+    "endDate": "2022"
+  },
+  {
+    "id": 4,
+    "level": "Perguruan Tinggi",
+    "institution": "Universitas Qomaruddin",
+    "logo": "/PT.png",
+    "startDate": "2022",
+    "endDate": "2026"
+  },
+  {
+    "id": 5,
+    "level": "Pondok Pesantren",
+    "institution": "Pondok Pesantren Assyafi'iyah Bungah",
+    "logo": "/pondok.png",
+    "startDate": "2016",
+    "endDate": "2026"
+  }
+]

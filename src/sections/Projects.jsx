@@ -1,157 +1,117 @@
 import { motion, useInView, AnimatePresence } from 'framer-motion';
-import { useRef, useState } from 'react';
-import { HiExternalLink, HiCode, HiX } from 'react-icons/hi';
+import { useRef, useState, useEffect, useCallback } from 'react';
+import { HiExternalLink, HiCode, HiX, HiLockClosed } from 'react-icons/hi';
+import initialProjects from '../data/projects.json';
+import { fetchProjectsFromFirestore } from '../utils/firebase';
 
-const Projects = () => {
+const Projects = ({ onOpenAdmin }) => {
     const ref = useRef(null);
-    const isInView = useInView(ref, { once: true, margin: '-100px' });
+    const isInView = useInView(ref, { once: true, margin: '-80px' });
     const [selectedProject, setSelectedProject] = useState(null);
+    const [projectList, setProjectList] = useState(initialProjects);
 
-    const projects = [
-        {
-            id: 1,
-            title: 'Smartcorn',
-            description: 'Sebuah Website untuk Kesehatan jagung anda Dilengkapi dengan AI deteksi Penyakit.',
-            image: '/Smartcorn.png',
-            tags: ['React', 'AI', 'Tailwind'],
-            liveUrl: 'https://github.com/hulkganteng/SmartcornFront.git',
-            codeUrl: 'https://github.com/hulkganteng/SmartcornFront.git',
-            color: '#00E5FF',
-        },
-        {
-            id: 2,
-            title: 'Website Pondok Pesantren Assyafiiyah',
-            description: 'Sebuah Website Pondok Pesantren Bergaya Modern dengan fitur informasi lengkap.',
-            image: '/Website Pondok.png',
-            tags: ['React', 'CSS', 'Modern UI'],
-            liveUrl: 'https://github.com/hulkganteng/webpondokfront.git',
-            codeUrl: 'https://github.com/hulkganteng/webpondokfront.git',
-            color: '#A855F7',
-        },
-        {
-            id: 3,
-            title: 'Aplikasi Logistik keluar Masuk barang PTB',
-            description: 'Web Aplikasi Untuk Pencatatan truk Keluar Masuk Barang operasional PTB.',
-            image: '/Aplikasi Logistik keluar Masuk Barang PTB.png',
-            tags: ['Express JS', 'Node', 'Database'],
-            liveUrl: 'https://github.com/hulkganteng/frontendlogptb.git',
-            codeUrl: 'https://github.com/hulkganteng/frontendlogptb.git',
-            color: '#EC4899',
-        },
-        {
-            id: 4,
-            title: 'Aplikasi Rapor Digital Madin Assyafi\'iyah',
-            description: 'Aplikasi Raport Digital Berbasis Web untuk mempermudah administrasi nilai santri.',
-            image: '/Aplikasi Rapor Digital.png',
-            tags: ['PHP', 'Laravel', 'MySQL'],
-            liveUrl: 'https://github.com/hulkganteng/E-Raport-MADIN.git',
-            codeUrl: 'https://github.com/hulkganteng/E-Raport-MADIN.git',
-            color: '#1B8FFF',
-        },
-    ];
+    const loadProjects = useCallback(async () => {
+        const firestoreData = await fetchProjectsFromFirestore();
+        if (firestoreData && firestoreData.length > 0) {
+            setProjectList(firestoreData);
+        }
+    }, []);
 
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.15,
-            },
-        },
-    };
+    useEffect(() => {
+        loadProjects();
+    }, [loadProjects]);
 
-    const cardVariants = {
-        hidden: { opacity: 0, y: 50 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: {
-                duration: 0.6,
-                ease: [0.23, 1, 0.32, 1],
-            },
-        },
-    };
+    useEffect(() => {
+        if (selectedProject) {
+            const original = document.body.style.overflow;
+            document.body.style.overflow = 'hidden';
+            return () => { document.body.style.overflow = original; };
+        }
+    }, [selectedProject]);
+
+    useEffect(() => {
+        if (!selectedProject) return;
+        const onKey = (e) => e.key === 'Escape' && setSelectedProject(null);
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [selectedProject]);
 
     return (
-        <section id="projects" className="relative py-32 overflow-hidden">
-            {/* Background */}
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-cyan-500/5 to-transparent" />
+        <section id="projects" className="relative overflow-hidden">
+            <div className="glow-orb w-[400px] h-[400px] -bottom-32 left-1/2 -translate-x-1/2 bg-[var(--accent)]" style={{ opacity: 0.05 }} />
 
             <div className="container relative z-10">
-                {/* Section Title */}
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : {}}
-                    transition={{ duration: 0.8 }}
-                    className="text-center mb-16"
-                >
-                    <span className="text-cyan-400 text-sm font-medium tracking-wider uppercase">
-                        Portfolio
-                    </span>
-                    <h2 className="text-4xl md:text-5xl font-bold mt-2">
-                        Featured <span className="neon-text">Projects</span>
-                    </h2>
-                    <p className="text-white/50 mt-4 max-w-xl mx-auto">
-                        A selection of my recent work showcasing creativity and technical expertise
-                    </p>
-                </motion.div>
-
-                {/* Projects Grid */}
                 <motion.div
                     ref={ref}
-                    variants={containerVariants}
-                    initial="hidden"
-                    animate={isInView ? 'visible' : 'hidden'}
-                    className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+                    initial={{ opacity: 0, y: 40 }}
+                    animate={isInView ? { opacity: 1, y: 0 } : {}}
+                    transition={{ duration: 0.7 }}
                 >
-                    {projects.map((project) => (
-                        <motion.div
-                            key={project.id}
-                            variants={cardVariants}
-                            whileHover={{
-                                y: -8,
-                                scale: 1.03,
-                                transition: { type: 'spring', stiffness: 400, damping: 17 },
-                            }}
-                            className="project-card group cursor-pointer"
-                            onClick={() => setSelectedProject(project)}
-                        >
-                            {/* Neon Border Glow */}
-                            <div
-                                className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10"
-                                style={{
-                                    boxShadow: `0 0 30px ${project.color}40, inset 0 0 30px ${project.color}10`,
+                    <div className="flex items-center justify-between">
+                        <p className="section-label">Portfolio</p>
+                        {onOpenAdmin && (
+                            <button
+                                onClick={onOpenAdmin}
+                                className="text-xs px-2.5 py-1 rounded-lg border border-[var(--border-color)] text-[var(--text-muted)] hover:text-[var(--accent)] hover:border-[var(--accent)] transition-colors flex items-center gap-1.5"
+                                title="Kelola Project (Admin)"
+                            >
+                                <HiLockClosed className="text-xs" />
+                                <span>Admin</span>
+                            </button>
+                        )}
+                    </div>
+                    <h2 className="mb-3">Project yang Sudah <span className="gradient-text">Dikerjakan</span></h2>
+                    <p className="text-[var(--text-muted)] mb-10 max-w-lg">
+                        Beberapa project nyata yang pernah saya kerjakan. Klik untuk lihat detail.
+                    </p>
+
+                    <div className="grid md:grid-cols-2 gap-5">
+                        {projectList.map((project, index) => (
+                            <motion.div
+                                key={project.id}
+                                initial={{ opacity: 0, y: 30 }}
+                                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                                transition={{ duration: 0.5, delay: index * 0.1 }}
+                                className="project-card cursor-pointer group"
+                                onClick={() => setSelectedProject(project)}
+                                role="button"
+                                tabIndex={0}
+                                onKeyDown={(e) => {
+                                    if (e.key === 'Enter' || e.key === ' ') {
+                                        e.preventDefault();
+                                        setSelectedProject(project);
+                                    }
                                 }}
-                            />
-
-                            {/* Image */}
-                            <div className="project-image">
-                                <img src={project.image} alt={project.title} />
-                                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F14] via-transparent to-transparent" />
-                            </div>
-
-                            {/* Content */}
-                            <div className="project-content">
-                                <h3 className="text-xl font-bold mb-2 group-hover:text-cyan-400 transition-colors">
-                                    {project.title}
-                                </h3>
-                                <p className="text-white/60 text-sm mb-4 line-clamp-2">
-                                    {project.description}
-                                </p>
-                                <div className="project-tags">
-                                    {project.tags.slice(0, 3).map((tag) => (
-                                        <span key={tag} className="project-tag">
-                                            {tag}
+                            >
+                                <div className="project-image">
+                                    <img src={project.image} alt={project.title} loading="lazy" />
+                                    {project.year && (
+                                        <span className="absolute top-3 right-3 text-xs px-2.5 py-1 rounded-full bg-[var(--bg-primary)]/80 backdrop-blur-sm text-[var(--text-secondary)] border border-[var(--border-color)] z-10">
+                                            {project.year}
                                         </span>
-                                    ))}
+                                    )}
                                 </div>
-                            </div>
-                        </motion.div>
-                    ))}
+
+                                <div className="project-content">
+                                    <h3 className="text-base font-semibold mb-1.5 group-hover:text-[var(--accent)] transition-colors">
+                                        {project.title}
+                                    </h3>
+                                    <p className="text-[var(--text-muted)] text-sm mb-3 line-clamp-2">
+                                        {project.shortDescription}
+                                    </p>
+                                    <div className="project-tags">
+                                        {project.tags.map((tag) => (
+                                            <span key={tag} className="project-tag">{tag}</span>
+                                        ))}
+                                    </div>
+                                </div>
+                            </motion.div>
+                        ))}
+                    </div>
                 </motion.div>
             </div>
 
-            {/* Project Modal */}
+            {/* Modal */}
             <AnimatePresence>
                 {selectedProject && (
                     <motion.div
@@ -160,25 +120,28 @@ const Projects = () => {
                         exit={{ opacity: 0 }}
                         className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
                         onClick={() => setSelectedProject(null)}
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="project-title"
                     >
                         <motion.div
-                            initial={{ scale: 0.9, opacity: 0 }}
-                            animate={{ scale: 1, opacity: 1 }}
-                            exit={{ scale: 0.9, opacity: 0 }}
-                            transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-                            className="glass-card max-w-2xl w-full max-h-[90vh] overflow-auto relative"
+                            initial={{ scale: 0.95, opacity: 0, y: 20 }}
+                            animate={{ scale: 1, opacity: 1, y: 0 }}
+                            exit={{ scale: 0.95, opacity: 0, y: 20 }}
+                            transition={{ duration: 0.25, ease: 'easeOut' }}
+                            className="card max-w-2xl w-full max-h-[90vh] overflow-auto relative"
                             onClick={(e) => e.stopPropagation()}
                         >
-                            {/* Close Button */}
                             <button
-                                className="absolute top-4 right-4 w-10 h-10 rounded-full glass flex items-center justify-center text-white/80 hover:text-white transition-colors"
+                                type="button"
+                                aria-label="Tutup detail project"
+                                className="absolute top-4 right-4 w-9 h-9 rounded-lg border border-[var(--border-color)] bg-[var(--bg-secondary)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-[var(--border-hover)] transition-colors z-10"
                                 onClick={() => setSelectedProject(null)}
                             >
-                                <HiX className="text-xl" />
+                                <HiX />
                             </button>
 
-                            {/* Image */}
-                            <div className="h-64 rounded-xl overflow-hidden mb-6">
+                            <div className="h-56 rounded-xl overflow-hidden mb-5 -mx-1.5 -mt-1.5">
                                 <img
                                     src={selectedProject.image}
                                     alt={selectedProject.title}
@@ -186,41 +149,58 @@ const Projects = () => {
                                 />
                             </div>
 
-                            {/* Content */}
-                            <h3 className="text-2xl font-bold mb-4 neon-text">
+                            <h3 id="project-title" className="text-xl font-bold mb-1">
                                 {selectedProject.title}
                             </h3>
-                            <p className="text-white/70 mb-6">{selectedProject.description}</p>
 
-                            {/* Tags */}
-                            <div className="flex flex-wrap gap-2 mb-6">
-                                {selectedProject.tags.map((tag) => (
-                                    <span key={tag} className="project-tag">
-                                        {tag}
-                                    </span>
-                                ))}
-                            </div>
+                            {(selectedProject.role || selectedProject.year) && (
+                                <p className="text-[var(--text-muted)] text-sm mb-4">
+                                    {selectedProject.role}
+                                    {selectedProject.role && selectedProject.year && ' · '}
+                                    {selectedProject.year}
+                                </p>
+                            )}
 
-                            {/* Buttons */}
-                            <div className="flex gap-4">
-                                <motion.a
-                                    href={selectedProject.liveUrl}
-                                    className="btn-primary flex-1 justify-center"
-                                    whileHover={{ y: -4 }}
-                                    whileTap={{ scale: 0.98 }}
-                                >
-                                    <HiExternalLink />
-                                    Live Demo
-                                </motion.a>
-                                <motion.a
-                                    href={selectedProject.codeUrl}
-                                    className="btn-secondary flex-1 justify-center"
-                                    whileHover={{ y: -4 }}
-                                    whileTap={{ scale: 0.98 }}
-                                >
-                                    <HiCode />
-                                    View Code
-                                </motion.a>
+                            <p className="text-[var(--text-secondary)] mb-5 leading-relaxed">
+                                {selectedProject.fullDescription || selectedProject.shortDescription}
+                            </p>
+
+                            {selectedProject.techStack?.length > 0 && (
+                                <div className="mb-5">
+                                    <p className="text-[var(--text-muted)] text-xs uppercase tracking-wider mb-2 font-medium">
+                                        Tech Stack
+                                    </p>
+                                    <div className="flex flex-wrap gap-2">
+                                        {selectedProject.techStack.map((t) => (
+                                            <span key={t} className="project-tag">{t}</span>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+
+                            <div className="flex gap-3">
+                                {selectedProject.codeUrl && (
+                                    <a
+                                        href={selectedProject.codeUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="btn-primary"
+                                    >
+                                        <HiCode />
+                                        Lihat Kode
+                                    </a>
+                                )}
+                                {selectedProject.liveUrl && (
+                                    <a
+                                        href={selectedProject.liveUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="btn-secondary"
+                                    >
+                                        <HiExternalLink />
+                                        Live Demo
+                                    </a>
+                                )}
                             </div>
                         </motion.div>
                     </motion.div>

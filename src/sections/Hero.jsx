@@ -1,164 +1,89 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef } from 'react';
+import { motion } from 'framer-motion';
+import { Link } from 'react-scroll';
 import { HiArrowRight, HiDownload } from 'react-icons/hi';
-import FloatingParticles from '../components/FloatingParticles';
+import profile from '../data/profile.json';
 
 const Hero = () => {
-    const ref = useRef(null);
-    const { scrollYProgress } = useScroll({
-        target: ref,
-        offset: ['start start', 'end start'],
-    });
-
-    const y = useTransform(scrollYProgress, [0, 1], ['0%', '50%']);
-    const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
-    const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.8]);
-
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.2,
-                delayChildren: 0.3,
-            },
-        },
-    };
-
-    const itemVariants = {
-        hidden: { opacity: 0, y: 30 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: {
-                duration: 0.8,
-                ease: [0.23, 1, 0.32, 1],
-            },
-        },
-    };
-
     return (
         <section
-            ref={ref}
             id="hero"
-            className="relative min-h-screen flex items-center justify-center overflow-hidden"
+            className="min-h-screen flex items-center justify-center relative overflow-hidden"
         >
-            {/* Background Gradient */}
-            <motion.div
-                className="absolute inset-0"
-                style={{
-                    background: `
-            radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0, 229, 255, 0.15) 0%, transparent 50%),
-            radial-gradient(ellipse 60% 40% at 80% 60%, rgba(168, 85, 247, 0.1) 0%, transparent 50%),
-            radial-gradient(ellipse 50% 30% at 20% 80%, rgba(236, 72, 153, 0.1) 0%, transparent 50%),
-            #0A0F14
-          `,
-                }}
-            />
+            {/* Background orbs */}
+            <div className="glow-orb w-[500px] h-[500px] -top-40 -right-40 bg-[var(--accent)]" style={{ opacity: 0.07 }} />
+            <div className="glow-orb w-[400px] h-[400px] -bottom-32 -left-32 bg-[var(--accent-2)]" style={{ opacity: 0.05 }} />
 
-            {/* Floating Particles */}
-            <FloatingParticles count={40} />
+            <div className="container text-center max-w-3xl mx-auto relative z-10">
+                {/* Availability badge */}
+                {profile.available && (
+                    <motion.div
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.1, duration: 0.5 }}
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border-color)] bg-[var(--bg-card)] backdrop-blur-sm mb-8 text-sm text-[var(--text-secondary)]"
+                    >
+                        <span className="relative flex h-2 w-2">
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+                        </span>
+                        {profile.availabilityText}
+                    </motion.div>
+                )}
 
-            {/* Parallax Background Layer */}
-            <motion.div
-                className="absolute inset-0 pointer-events-none"
-                style={{ y, opacity }}
-            >
-                <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-cyan-500/5 blur-3xl" />
-                <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-purple-500/5 blur-3xl" />
-            </motion.div>
-
-            {/* Content */}
-            <motion.div
-                className="container relative z-10"
-                variants={containerVariants}
-                initial="hidden"
-                animate="visible"
-                style={{ scale, opacity }}
-            >
-                {/* Floating Name Card */}
-                <motion.div
-                    className="max-w-4xl mx-auto text-center"
-                    animate={{ y: [0, -10, 0] }}
-                    transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+                {/* Greeting */}
+                <motion.p
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2, duration: 0.5 }}
+                    className="text-[var(--text-muted)] text-lg mb-3"
                 >
-                    {/* Tag */}
-                    <motion.div
-                        variants={itemVariants}
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8"
-                    >
-                        <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-                        <span className="text-sm text-white/70">Available for new projects</span>
-                    </motion.div>
+                    {profile.hero.greeting}
+                </motion.p>
 
-                    {/* Main Title */}
-                    <motion.h1
-                        variants={itemVariants}
-                        className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 leading-tight"
-                    >
-                        <span className="text-white">Hello, I'm </span>
-                        <br />
-                        <span className="neon-text text-4xl md:text-6xl lg:text-7xl">Muhammad Lukman Al Khakim</span>
-                    </motion.h1>
+                {/* Name — big gradient */}
+                <motion.h1
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.3, duration: 0.6 }}
+                    className="gradient-text mb-4"
+                >
+                    {profile.name}
+                </motion.h1>
 
-                    {/* Tagline */}
-                    <motion.p
-                        variants={itemVariants}
-                        className="text-xl md:text-2xl lg:text-3xl text-white/60 mb-4 font-light"
-                    >
-                        Engineering the Future
-                    </motion.p>
+                {/* Tagline */}
+                <motion.p
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.45, duration: 0.6 }}
+                    className="text-lg md:text-xl text-[var(--text-secondary)] mb-3 font-medium"
+                >
+                    {profile.tagline}
+                </motion.p>
 
-                    {/* Subtitle */}
-                    <motion.p
-                        variants={itemVariants}
-                        className="text-lg text-white/40 mb-12 max-w-2xl mx-auto"
-                    >
-                        FE Developer - Desain Grafis
-                    </motion.p>
 
-                    {/* CTA Buttons */}
-                    <motion.div
-                        variants={itemVariants}
-                        className="flex flex-col sm:flex-row items-center justify-center gap-4"
-                    >
-                        <motion.button
-                            className="btn-primary"
-                            whileHover={{ y: -8, scale: 1.02 }}
-                            whileTap={{ scale: 0.98 }}
-                            transition={{ type: 'spring', stiffness: 400, damping: 17 }}
-                        >
-                            View Projects
-                            <HiArrowRight className="text-lg" />
-                        </motion.button>
+                {/* Buttons */}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.75, duration: 0.6 }}
+                    className="flex flex-col sm:flex-row items-center justify-center gap-3"
+                >
+                    <Link to="projects" smooth duration={600} offset={-80} className="cursor-pointer">
+                        <span className="btn-primary">
+                            {profile.hero.primaryCtaLabel}
+                            <HiArrowRight />
+                        </span>
+                    </Link>
 
-                        <motion.button
-                            className="btn-secondary"
-                            whileHover={{ y: -8, scale: 1.02 }}
-                            whileTap={{ scale: 0.98 }}
-                            transition={{ type: 'spring', stiffness: 400, damping: 17 }}
-                        >
-                            Download CV
-                            <HiDownload className="text-lg" />
-                        </motion.button>
-                    </motion.div>
+                    <a href={profile.cvFile} download className="btn-secondary">
+                        {profile.hero.secondaryCtaLabel}
+                        <HiDownload />
+                    </a>
                 </motion.div>
-            </motion.div>
+            </div>
 
-            {/* Scroll Indicator */}
-            <motion.div
-                className="absolute bottom-8 left-1/2 -translate-x-1/2"
-                animate={{ y: [0, 10, 0] }}
-                transition={{ duration: 2, repeat: Infinity }}
-            >
-                <div className="w-6 h-10 rounded-full border-2 border-white/20 flex items-start justify-center p-2">
-                    <motion.div
-                        className="w-1.5 h-1.5 rounded-full bg-cyan-400"
-                        animate={{ y: [0, 12, 0] }}
-                        transition={{ duration: 2, repeat: Infinity }}
-                    />
-                </div>
-            </motion.div>
+            {/* Bottom fade line */}
+            <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[var(--accent)]/20 to-transparent" />
         </section>
     );
 };
